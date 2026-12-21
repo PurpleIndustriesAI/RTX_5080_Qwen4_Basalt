@@ -1,6 +1,6 @@
 # RTX 5080 Qwen4 Basalt
 
-This repository provides the exact public Qwen4 NVFP4 model link, a Windows preparation guide, and release verification steps for the RTX 5080. **The model can be downloaded and verified now. The Windows installer has not been published.**
+This repository provides the exact public Qwen4 NVFP4 model link, a Windows preparation guide, and release verification steps for the RTX 5080. **The model can be downloaded and verified now. The Windows installer has not been published. Physical RTX 5080 acceptance is a separate test for the recipient.**
 
 ## Original repositories and downloads
 
@@ -15,8 +15,8 @@ This repository provides the exact public Qwen4 NVFP4 model link, a Windows prep
 | Item | Link | Status |
 | --- | --- | --- |
 | Qwen4 35B A3B NVFP4 model | [Download the pinned model](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/resolve/9d50f2fabe6d78389e9ad26c013ac9d2bb45edd0/Qwen4-35B-A3B-NVFP4.basalt) · [Publisher file page](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/blob/9d50f2fabe6d78389e9ad26c013ac9d2bb45edd0/Qwen4-35B-A3B-NVFP4.basalt) | 34,384,266,513 bytes. Check it against [the model lock](MODEL_LOCK.json). |
-| Windows x64 installer for this project | [Project releases](https://github.com/PurpleIndustriesAI/RTX_5080_Qwen4_Basalt/releases) | **Publication pending.** The installer will appear here after the patched Windows build and native acceptance tests pass. |
-| Upstream Basalt Windows packages | [Publisher release assets](https://github.com/jesdga95/basalt/releases/expanded_assets/v0.10.0) | **Upstream reference.** Use the project installer once its verified Windows dependencies and native tests are complete. |
+| Windows x64 installer for this project | [Project releases](https://github.com/PurpleIndustriesAI/RTX_5080_Qwen4_Basalt/releases) | **Publication pending.** Build, signature, Windows install and rollback checks are separate from physical RTX 5080 acceptance. See the [release gates](RELEASE_STATUS.md). |
+| Upstream Basalt Windows packages | [Publisher release assets](https://github.com/jesdga95/basalt/releases/expanded_assets/v0.10.0) | **Upstream reference.** Use only an approved installer that matches the [release gates](RELEASE_STATUS.md). |
 
 **Model SHA256:** `09bc931b1a7b8e2544fcc2b9d8c567f72e778fd4b4cbad0d7c21f7a74e3d07c0`
 
@@ -24,7 +24,7 @@ This repository provides the exact public Qwen4 NVFP4 model link, a Windows prep
 
 Keep Qwen4 35B A3B as the Basalt default for routine work, private records and chat compaction. For a hard reasoning or coding task, try GLM 5.3 Flash as an optional second opinion using only approved, nonsensitive input. It is not installed by this project.
 
-The desktop RTX 5080 has 16 GB of VRAM. Neither model’s full weights fit there at a uniform four bits per parameter, even before overhead. See the [model comparison and benchmark plan](MODEL_COMPARISON.md) for calculated weight sizes, dated hosted prices, published quality scores and what still needs a hardware test.
+The desktop RTX 5080 has 16 GB of VRAM. Neither model’s full weights fit there at a uniform four bits per parameter, even before overhead. See the [model comparison and benchmark plan](MODEL_COMPARISON.md) for calculated weight sizes, dated hosted prices, published quality scores and how the recipient can measure performance on the physical card.
 
 ## Get ready on Windows
 
@@ -73,9 +73,12 @@ Once [Project releases](https://github.com/PurpleIndustriesAI/RTX_5080_Qwen4_Bas
 | Check | Status |
 | --- | --- |
 | Public model identity | Publisher revision, file size and SHA256 verified in the publisher metadata |
-| Windows package and linked dependency inventory | Patched build and signed installer pending |
-| RTX 5080 model load and one authenticated response | Native acceptance pending |
-| VRAM use, system RAM, throughput, eGPU recovery and rollback | Not measured or verified for a released package |
+| Windows build, signature, install and rollback | No published receipt for this package |
+| Paired connection included in the package | A real, independently accepted Core Bot or Linger paired connection is required for the combined package |
+| Physical RTX 5080 model load and one authenticated response | Recipient test pending |
+| VRAM use, system RAM, throughput and eGPU recovery | Not measured on the recipient’s hardware |
+
+Give the [recipient agent checklist](RECIPIENT_ACCEPTANCE.md) to the agent on the intended PC. It distinguishes verification of the Windows package from evidence that it uses the physical RTX 5080. A Windows install or a test on another GPU cannot establish the latter.
 
 ## Use Basalt from another computer on your LAN
 
@@ -83,7 +86,7 @@ The inference host runs Basalt and holds the verified model. The second computer
 
 | Role | Verified design | Ready here? |
 | --- | --- | --- |
-| Windows x64 RTX 5080 inference host | Basalt serves the approved model on host loopback at `127.0.0.1:8080/v1`. Do not bind this API to the LAN. | RTX 5080 installer and native acceptance still pending. |
+| Windows x64 RTX 5080 inference host | Basalt serves the approved model on host loopback at `127.0.0.1:8080/v1`. Do not bind this API to the LAN. | Windows installer not published. Physical RTX 5080 acceptance is a separate recipient check. |
 | Windows Core Bot client | The reviewed Core Bot route uses its own RAC client loopback connector at `127.0.0.1:18080`. The relay authenticates both devices with TLS and Core Bot verifies the pinned host and exact model. | [Core Bot source](https://github.com/PurpleIndustriesAI/Core_Bot/tree/b654dcc3cd9aa7644dcc62f744fdb1140a52aeb1) and [source release](https://github.com/PurpleIndustriesAI/Core_Bot/releases/tag/v0.6.0) are public. The source release is not a Windows installer. A separate [Core Bot test receipt](https://github.com/PurpleIndustriesAI/Core_Bot/blob/b654dcc3cd9aa7644dcc62f744fdb1140a52aeb1/Docs/windows-launch-and-basalt.md) records one isolated paired text test, not a test of this RTX 5080 package or all native tools. |
 | Public Linger client | Stock Linger documents an OpenAI Chat connection to an approved HTTPS endpoint. This is separate from the Core Bot RAC AI channel. | [Official Linger desktop beta](https://github.com/simplexai-labs/linger/releases/tag/desktop-v0.2.7) is available from its publisher. The Windows installer is unsigned. Use an independently approved existing installation. This project has not tested Linger with the RTX 5080 package. |
 
@@ -129,7 +132,8 @@ This is a separate route, not a way to point the Core Bot connection at a raw IP
 4. [Qwen 4 35B implementation and verification instructions](QWEN4_IMPLEMENTATION.md)
 5. [Use Basalt from another computer on your LAN](#use-basalt-from-another-computer-on-your-lan)
 6. [Model comparison and benchmark plan](MODEL_COMPARISON.md)
-7. [HTML index](INDEX.html) · [Mind map](MINDMAP.html) · [LLM wiki](WIKI.md)
+7. [Recipient agent checklist](RECIPIENT_ACCEPTANCE.md)
+8. [HTML index](INDEX.html) · [Mind map](MINDMAP.html) · [LLM wiki](WIKI.md)
 
 ## Attribution and rights
 

@@ -1,6 +1,6 @@
 # Security
 
-This repository provides setup and release documentation and a public artifact lock. The Windows release requires the patched build and native acceptance tests. Do not install a stock build as a substitute for the reviewed dependency closure, suppress a dependency check, or reuse credentials to get a smoke test to pass.
+This repository provides setup and release documentation and a public artifact lock. The [Windows release](RELEASE_STATUS.md) requires the patched build, signature, clean Windows install and rollback evidence, and a separate paired connection test for the combined package and any package that includes that route. Record physical RTX 5080 evidence separately with the [recipient checklist](RECIPIENT_ACCEPTANCE.md). Do not install a stock build as a substitute for the reviewed dependency closure, suppress a dependency check, or reuse credentials to get a smoke test to pass.
 
 For a future candidate, verify artifact identity using the publisher's authenticated source and its manifest/signature where available. A SHA256 match establishes byte equality to the published pin. Verify signatures and current security advisories separately. Preserve upstream licensing and attribution. Compare the complete linked codec and native runtime inventory to current public advisories before tagging any build.
 

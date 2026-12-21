@@ -1,5 +1,7 @@
 # Qwen 4 35B implementation guide
 
+Provenance: GPT 6.2 Astra. Category: acceptance instructions. Tags: Qwen4, Windows, RTX 5080.
+
 Goal: verify a Windows x64 RTX 5080 Basalt candidate using the exact public model pin. Do not build or install from the docs alone. Do not replace a failed verification with another model, a newer unpinned dependency, or an unauthenticated runtime.
 
 1. Read [release status](RELEASE_STATUS.md) and [security](SECURITY.md).
@@ -20,8 +22,9 @@ Goal: verify a Windows x64 RTX 5080 Basalt candidate using the exact public mode
    ```
    
    Run this with the lock and model in the current folder. A match verifies only the model file.
-4. When a separately approved native package is available, execute the acceptance steps in order. Confirm the actual GPU, safe loopback configuration, authentication behavior, exact load and one ordinary generation. Record values, not secrets. Leave untested steps marked unverified.
-5. Report source verified, package verified, and native inference verified separately. Do not reword a docs review as an installation.
+4. If you are verifying the Windows package, follow the [release gates](RELEASE_STATUS.md). Record the exact build, signature, install and rollback evidence. Keep separately required paired connection acceptance intact. No physical RTX 5080 result is required to perform these package checks.
+5. If you are the recipient’s agent on the intended Windows PC, run the [recipient checklist](RECIPIENT_ACCEPTANCE.md) with the exact admitted package and model. Stop at the first missing prerequisite, record the specific reason, and leave later checks not run. Never copy secrets into the result.
+6. Report package, physical RTX 5080 inference, and paired connection separately. Do not reword a documentation review as an installation or a local reply as a paired result.
 
 ## Compare with GLM 5.3 Flash
 

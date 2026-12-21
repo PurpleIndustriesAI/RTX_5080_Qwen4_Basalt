@@ -34,7 +34,9 @@ Checked December 21, 2026. These are provider listings or published scorecards, 
 
 Prices vary by provider and configuration. The two scorecard entries use different effort settings; the difference is not a percentage or a forecast for your tasks. The OpenRouter comparison did not provide reproducible p50 latency or throughput values when checked, so no provider speed pair is quoted. Hosted context limits, provider tool support and the separate FlashX service do not establish what an approved Basalt build can do on this GPU.
 
-## How to test on the intended machine
+## Recipient benchmark on the intended machine
+
+The [recipient agent checklist](RECIPIENT_ACCEPTANCE.md) establishes hardware acceptance first. Benchmark only after that exact package passes the local RTX 5080 inference check. Windows package verification, a result from another GPU or a hosted API score does not substitute for either result.
 
 1. Admit the exact Windows package and Qwen weight identity first. Record GPU, driver, system RAM, runtime revision, model digest, quantization, offload mode, cache and context limits. A GLM local row needs a separately checked artifact and backend; if it cannot load, report the exact refusal or resource limit. Report remote GLM in a separate API result table.
 2. Use identical synthetic data, tool schemas, prompt and completion budgets where the tokenizers permit. Record actual token counts for each model, reasoning effort, context, batch and concurrency. Test representative routine chat, compaction, hard coding review, and structured output. Give tool tasks an inert fixture and score valid arguments, exact expected action, refusal when required, and task completion. Do not provide real tools or data.
