@@ -63,6 +63,40 @@ Once [Project releases](https://github.com/PurpleIndustriesAI/RTX_5080_Qwen4_Bas
 | RTX 5080 model load and one authenticated response | Native acceptance pending |
 | VRAM use, system RAM, throughput, eGPU recovery and rollback | Not measured or verified for a released package |
 
+## Use Basalt from another computer on your LAN
+
+The inference host runs Basalt and holds the verified model. The second computer runs the agent. Remote Access Core (RAC) desktop control is optional for managing the host. A working remote desktop, clipboard, or file transfer does **not** prove model access. For Core Bot, use the separate RAC paired AI channel over your trusted LAN.
+
+| Role | Verified design | Ready here? |
+| --- | --- | --- |
+| Windows x64 RTX 5080 inference host | Basalt serves the approved model on host loopback at `127.0.0.1:8080/v1`. Do not bind this API to the LAN. | RTX 5080 installer and native acceptance still pending. |
+| Windows Core Bot client | The reviewed Core Bot route uses its own RAC client loopback connector at `127.0.0.1:18080`. The relay authenticates both devices with TLS and Core Bot verifies the pinned host and exact model. | [Core Bot source](https://github.com/PurpleIndustriesAI/Core_Bot/tree/b654dcc3cd9aa7644dcc62f744fdb1140a52aeb1) and [source release](https://github.com/PurpleIndustriesAI/Core_Bot/releases/tag/v0.6.0) are public. The source release is not a Windows installer. A separate [Core Bot test receipt](https://github.com/PurpleIndustriesAI/Core_Bot/blob/b654dcc3cd9aa7644dcc62f744fdb1140a52aeb1/Docs/windows-launch-and-basalt.md) records one isolated paired text test, not a test of this RTX 5080 package or all native tools. |
+| Public Linger client | Stock Linger documents an OpenAI Chat connection to an approved HTTPS endpoint. This is separate from the Core Bot RAC AI channel. | [Official Linger desktop beta](https://github.com/simplexai-labs/linger/releases/tag/desktop-v0.2.7) is available from its publisher. The Windows installer is unsigned. Use an independently approved existing installation. This project has not tested Linger with the RTX 5080 package. |
+
+### Pair the inference host and client
+
+Use these steps only after you have reviewed host and client packages for your exact devices. To follow the Core Bot route today, use the published source guide and an independently reviewed RAC AI relay and connector you already have. This repository does not distribute those components.
+
+1. **On the AI host**, verify the model file as above, then use the instructions for the exact approved Basalt build. Keep the API on host loopback port `8080` and keep any separate dashboard on loopback too. Require an API key from a protected file owned by the service user. Do not paste the key into prompts, URLs, command arguments or logs. Wait until the dashboard or an authorized read shows that the model is loaded. Use the [Basalt reference for listener and key settings](https://github.com/jesdga95/basalt/blob/709fb5ca2d3234f30a9f01b84123f81e82a93a6e/docs/configuration/index.md#server).
+2. **Pair the devices through RAC.** Verify the intended host certificate against a trusted value, then grant only the named client device access to this model using the approved AI pairing controls. Do not reuse a different device's grant or key. Confirm the relay uses the reviewed port `18443/TCP` for this Core Bot route. Enable remote inference only in the intended client's approved profile. The [Core Bot pairing and key guide](https://github.com/PurpleIndustriesAI/Core_Bot/blob/b654dcc3cd9aa7644dcc62f744fdb1140a52aeb1/Docs/REMOTE_BASALT_SECURITY.md) documents the exact opt in `CORE_BOT_BASALT_MODE=rac_remote` and the supported per device grant.
+3. **Scope Windows Firewall to the relay.** On the inference host, an authorized administrator may allow inbound TCP `18443` for only the approved relay executable on the intended trusted LAN interface and Private profile. Restrict the source to the approved client address when stable, or the specific trusted subnet if the reviewed setup requires it. Leave all other inbound traffic blocked. Do not open `8080` or `18080` to the network, forward the relay port on the router, or loosen the firewall on a Public network. Use the [Microsoft firewall rule reference](https://learn.microsoft.com/en-us/powershell/module/netsecurity/new-netfirewallrule). An open TCP port is not proof of certificate validation or model access.
+4. **On the client**, use the approved RAC connector and select **Basalt via RAC** in the reviewed Core Bot route. The authenticated model catalog must contain exactly `qwen4-35b-a3b`. Do not enter the host IP as a generic OpenAI compatible endpoint in Core Bot. For the distinct stock Linger route, follow the HTTPS gateway section below. Remote desktop may remain available for management but must not be used as evidence that the agent has inference access.
+
+### Use stock Linger through a private HTTPS gateway
+
+This is a separate route, not a way to point the Core Bot connection at a raw IP address. Keep Basalt on loopback. Only proceed if you already have an approved TLS gateway on the inference host and a reviewed stock Linger installation. RAC desktop management can still be used independently.
+
+1. Have the administrator bind the gateway only to the intended private LAN interface. Limit its inbound firewall rule to the gateway process, approved client addresses and the trusted Private profile. Use a DNS name and certificate that the Linger client already trusts. Configure the gateway to authenticate the client, retain the upstream credential only on the host, and forward only model listing and chat completion to the approved loopback Basalt service. Deny the dashboard, administration, credential routes and arbitrary destinations. Do not forward a port from the router or bypass a certificate warning.
+2. In stock Linger, open **Settings → Models → BYOK**. Use the **Pi** runtime with **OpenAI Chat**, and enter the full gateway chat URL, for example `https://inference.example.com/v1/chat/completions`. The example uses a reserved hostname; replace it with your approved gateway DNS name. Enter that client's key through the masked field. Select **List models**, choose the live `qwen4-35b-a3b` ID, then select **Test**. Save and switch only when there is no active work to interrupt. See the [upstream Linger settings reference](https://github.com/simplexai-labs/linger/blob/3d216230219f17a85984cb6fbbc70405b3dc19f9/.agents/skills/verify-linger/features/local-models-and-byok.md#settings--models-master-test-matrix-permanent-case-ids).
+3. If the route, certificate, credential or model is refused, leave the previous profile in place and record the reason. Do not change the browser or Windows trust policy to force the connection. This procedure is for the published stock client, not a separate managed Linger bridge with a fixed model list. Do not relabel another model or remove its checks to make a mismatch pass.
+
+### Verify and roll back
+
+1. With both devices on the intended LAN, an optional Windows diagnostic is `Test-NetConnection -ComputerName YOUR_APPROVED_HOST -Port 18443`. Replace the placeholder with the approved host name. [Microsoft TCP test reference](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection). A successful result only proves TCP reachability.
+2. In the authorized client, verify the live catalog and send one neutral request, such as **Reply exactly: LAN READY. Do not use tools.** Confirm an actual returned reply in that client, the expected model ID, and that the same request reached the intended host. Record only the version, route, model, outcome and a sanitized correlation reference. Do not record the key, certificate private material, host address, or prompt body in public issues.
+3. In a disposable test profile, an unpaired device, a revoked test grant or a missing gateway credential must fail without returning a model response. A mismatched host certificate or unexpected model catalog must also fail. If a reply is missing, check the existing host and client receipts before retrying. Do not switch to an unapproved endpoint. No timing, load, eGPU, or Linger result is claimed from a Core Bot smoke test.
+4. To revert your test, disable the new client profile or stop its connector, revoke only the new RAC AI grant through the supported owner controls, and remove only the named firewall rule you added for this test. For the Linger route, select the previous model profile and revoke only the test gateway credential and rule. Leave the prior configuration, unrelated device pairings and desktop management untouched. See [Microsoft firewall rule removal](https://learn.microsoft.com/en-us/powershell/module/netsecurity/remove-netfirewallrule). A stopped or revoked client must no longer get a response. If you need to restore a prior Basalt build, follow that build's separately verified rollback plan.
+
 ## Troubleshooting
 
 | If you see this | What to do |
@@ -79,7 +113,8 @@ Once [Project releases](https://github.com/PurpleIndustriesAI/RTX_5080_Qwen4_Bas
 2. [Security](SECURITY.md)
 3. [Exact public model lock](MODEL_LOCK.json)
 4. [Qwen 4 35B implementation and verification instructions](QWEN4_IMPLEMENTATION.md)
-5. [HTML index](INDEX.html) · [Mind map](MINDMAP.html) · [LLM wiki](WIKI.md)
+5. [Use Basalt from another computer on your LAN](#use-basalt-from-another-computer-on-your-lan)
+6. [HTML index](INDEX.html) · [Mind map](MINDMAP.html) · [LLM wiki](WIKI.md)
 
 ## Attribution and rights
 
