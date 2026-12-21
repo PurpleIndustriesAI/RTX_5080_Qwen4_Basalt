@@ -21,9 +21,10 @@ $os = Get-CimInstance Win32_OperatingSystem -Property OSArchitecture
     WindowsArchitecture = $os.OSArchitecture
     SystemType = $system.SystemType
     SystemRAMBytes = [uint64]$system.TotalPhysicalMemory
-}
-if (Get-Command nvidia-smi.exe -ErrorAction SilentlyContinue) {
-    nvidia-smi.exe '--query-gpu=name,driver_version,memory.total' '--format=csv'
+} | Format-List
+$nvidiaSmi = Get-Command nvidia-smi.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($nvidiaSmi) {
+    & $nvidiaSmi.Source '--query-gpu=name,driver_version,memory.total' '--format=csv'
     if ($LASTEXITCODE -ne 0) { 'NVIDIA enumeration: Unavailable' }
 } else {
     'NVIDIA enumeration: Unavailable'
@@ -39,9 +40,9 @@ foreach ($role in 'Model', 'Staging') {
         if ($volumes.Count -ne 1 -or $null -eq $volumes[0].SizeRemaining) {
             throw 'Volume unavailable.'
         }
-        [pscustomobject]@{ Role = $role; FreeBytes = [uint64]$volumes[0].SizeRemaining }
+        [pscustomobject]@{ Role = $role; FreeBytes = [uint64]$volumes[0].SizeRemaining } | Format-List
     } catch {
-        [pscustomobject]@{ Role = $role; FreeBytes = 'Unknown' }
+        [pscustomobject]@{ Role = $role; FreeBytes = 'Unknown' } | Format-List
     }
 }
 'Inference: Not run'
