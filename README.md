@@ -20,6 +20,12 @@ This repository provides the exact public Qwen4 NVFP4 model link, a Windows prep
 
 **Model SHA256:** `09bc931b1a7b8e2544fcc2b9d8c567f72e778fd4b4cbad0d7c21f7a74e3d07c0`
 
+## Qwen4 and GLM 5.3 Flash
+
+Keep Qwen4 35B A3B as the Basalt default for routine work, private records and chat compaction. For a hard reasoning or coding task, try GLM 5.3 Flash as an optional second opinion using only approved, nonsensitive input. It is not installed by this project.
+
+The desktop RTX 5080 has 16 GB of VRAM. Neither model’s full weights fit there at a uniform four bits per parameter, even before overhead. See the [model comparison and benchmark plan](MODEL_COMPARISON.md) for calculated weight sizes, dated hosted prices, published quality scores and what still needs a hardware test.
+
 ## Get ready on Windows
 
 You can check the GPU, choose a drive, download the model, and verify its bytes now. Those checks do not install Basalt or test inference.
@@ -122,7 +128,8 @@ This is a separate route, not a way to point the Core Bot connection at a raw IP
 3. [Exact public model lock](MODEL_LOCK.json)
 4. [Qwen 4 35B implementation and verification instructions](QWEN4_IMPLEMENTATION.md)
 5. [Use Basalt from another computer on your LAN](#use-basalt-from-another-computer-on-your-lan)
-6. [HTML index](INDEX.html) · [Mind map](MINDMAP.html) · [LLM wiki](WIKI.md)
+6. [Model comparison and benchmark plan](MODEL_COMPARISON.md)
+7. [HTML index](INDEX.html) · [Mind map](MINDMAP.html) · [LLM wiki](WIKI.md)
 
 ## Attribution and rights
 

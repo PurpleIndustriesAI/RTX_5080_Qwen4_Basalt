@@ -22,3 +22,7 @@ Goal: verify a Windows x64 RTX 5080 Basalt candidate using the exact public mode
    Run this with the lock and model in the current folder. A match verifies only the model file.
 4. When a separately approved native package is available, execute the acceptance steps in order. Confirm the actual GPU, safe loopback configuration, authentication behavior, exact load and one ordinary generation. Record values, not secrets. Leave untested steps marked unverified.
 5. Report source verified, package verified, and native inference verified separately. Do not reword a docs review as an installation.
+
+## Compare with GLM 5.3 Flash
+
+Use the [model comparison and benchmark plan](MODEL_COMPARISON.md). Keep Qwen4 as the default; a separate opt in GLM review uses only approved nonsensitive material. Label software, weights, routes and run settings in test receipts. Do not compare hosted provider speed with native results or treat a model score as successful tool use. Keep missing benchmarks marked not measured.
