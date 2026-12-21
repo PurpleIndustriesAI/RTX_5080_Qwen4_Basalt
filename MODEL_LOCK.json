@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "state": "publisher_metadata_verified_only",
+  "publisher": "Hugging Face repository jesdga/Qwen4-35B-A3B-Basalt",
+  "revision": "9d50f2fabe6d78389e9ad26c013ac9d2bb45edd0",
+  "file": "Qwen4-35B-A3B-NVFP4.basalt",
+  "size_bytes": 34384266513,
+  "sha256": "09bc931b1a7b8e2544fcc2b9d8c567f72e778fd4b4cbad0d7c21f7a74e3d07c0",
+  "download_url": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/resolve/9d50f2fabe6d78389e9ad26c013ac9d2bb45edd0/Qwen4-35B-A3B-NVFP4.basalt",
+  "publisher_metadata_url": "https://huggingface.co/api/models/jesdga/Qwen4-35B-A3B-Basalt/tree/9d50f2fabe6d78389e9ad26c013ac9d2bb45edd0",
+  "includes_model_bytes": false,
+  "includes_runtime": false,
+  "target": {
+    "operating_system": "Windows",
+    "architecture": "x86_64",
+    "gpu": "GeForce RTX 5080",
+    "cuda_compute_capability": "12.0"
+  }
+}

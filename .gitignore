@@ -1,0 +1,20 @@
+# This repository is documentation only.
+*.basalt
+*.whl
+*.exe
+*.dll
+*.msi
+*.zip
+*.7z
+*.tar
+*.gz
+*.log
+*.env
+.env*
+*.pem
+*.key
+*.pfx
+models/
+build/
+dist/
+artifacts/
