@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Public model identity | Immutable publisher tree metadata includes byte count and LFS SHA256 | Pin verified; model bytes not downloaded here |
 | GPU target | NVIDIA documents Blackwell, 16 GB and compute capability 12.0 | Specification only; no target benchmark |
-| Basalt source | [Upstream dependency and native image fix](https://github.com/jesdga95/basalt/commit/709fb5ca2d3234f30a9f01b84123f81e82a93a6e) | Review reference, not a built release |
+| Basalt source | [Upstream dependency and native image fix](https://github.com/jesdga95/basalt/commit/709fb5ca2d3234f30a9f01b84123f81e82a93a6e) | Upstream source for review |
 | Patched Windows dependencies | Full compatible wheel and linked codec inventory required; see [OpenJPEG advisory](https://ubuntu.com/security/CVE-2026-107080) for one upstream issue | Patched Windows build not completed |
 | Windows installer and rollback | No native build, signed package, verified hardware run, or rollback rehearsal | Not available |
 
