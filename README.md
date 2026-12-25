@@ -138,3 +138,7 @@ Use this separate HTTPS gateway route for stock Linger. Keep the Core Bot connec
 ## Attribution and rights
 
 Basalt is the [upstream Basalt project](https://github.com/jesdga95/basalt). The model is the Basalt maintainer's NVFP4 conversion of Qwen4 35B A3B, from the [publisher model repository](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt). The model publisher identifies its applicable upstream model terms in that repository. Model weights, bundled runtime files, NVIDIA redistributables, and third party dependencies remain subject to their own terms. Check each component's terms before redistribution. The documentation was drafted and expanded with gpt-6.2-astra.
+
+## New model research
+
+[Muse Glimmer 1.5 and Qwen4 comparison](MUSE_GLIMMER_COMPARISON.md): developer evidence, unverified community speed claims and a controlled native/eGPU benchmark plan. Qwen baseline and model pin remain unchanged.

@@ -29,3 +29,7 @@ Goal: verify a Windows x64 RTX 5080 Basalt candidate using the exact public mode
 ## Compare with GLM 5.3 Flash
 
 Use the [model comparison and benchmark plan](MODEL_COMPARISON.md). Keep Qwen4 as the default; a separate opt in GLM review uses only approved nonsensitive material. Label software, weights, routes and run settings in test receipts. Do not compare hosted provider speed with native results or treat a model score as successful tool use. Keep missing benchmarks marked not measured.
+
+## Compare with Muse Glimmer 1.5
+
+Use the [separate model research and benchmark plan](MUSE_GLIMMER_COMPARISON.md). Preserve the current Qwen pin; evaluate only approved benign tasks with exact artifact receipts. Community reports are not hardware acceptance.
